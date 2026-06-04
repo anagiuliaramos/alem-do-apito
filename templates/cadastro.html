@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Além do Apito - Cadastro</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+        <img src="{{ url_for('static', filename='logo.jpg') }}" width="120">
+        <h1>Cadastrar Funcionário</h1>
+
+        <form action="/salvar_funcionario" method="POST">
+
+<input type="text" name="nome" placeholder="Nome completo" required>
+<input type="text" name="cpf" placeholder="CPF (000.000.000-00)" maxlength="14"  oninput="mascaraCPF(this)" required>
+<input type="text" name="telefone" placeholder="Telefone">
+<input type="email" name="email" placeholder="E-mail">
+<input type="text" name="endereco" placeholder="Endereço">
+<input type="text" name="cargo" placeholder="Função/Cargo">
+<input type="text" name="observacoes" placeholder="Experiências, cursos ou observações">
+
+<button type="submit">Cadastrar</button>
+</form>
+<br>
+
+<a href="/">
+    Voltar para o sistema de ponto
+</a>
+    </div>
+<script>
+function mascaraCPF(input) {
+    let value = input.value.replace(/\D/g, "");
+
+    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+    input.value = value;
+}
+</script>
+</body>
+</html>

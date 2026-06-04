@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Além do Apito - Painel Administrativo</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<br>
+<div class="container admin-container">
+
+    <img src="{{ url_for('static', filename='logo.jpg') }}" width="120">
+    <h1>PAINEL ADMINISTRATIVO</h1>
+
+    <h3>Gerenciamento de registros dos funcionários</h3>
+
+    <br>
+
+    <a href="/logout">Sair do Painel Administrativo</a> <br>
+    <a href="/exportar">Exportar Excel</a> <br>
+    <a href="/cadastro">Cadastrar Funcionário</a><br>
+    <a href="/epi">Entrega de EPI</a>
+
+    <hr>
+    <form method="GET" action="/admin">
+        <input name="filtro" placeholder="Buscar por nome ou CPF">
+        <button type="submit">Filtrar</button>
+    </form>
+    <BR>
+
+    <!-- PAINEL DE AÇÕES -->
+    <div id="painel-acoes" style="display:none; margin-bottom:20px; padding:10px; border:1px solid #ccc;">
+    
+        <h3>Funcionário selecionado:</h3>
+        <p id="func-selecionado"></p>
+
+        <form action="/desativar_funcionario" method="POST" style="display:inline;">
+            <input type="hidden" name="cpf" id="cpfDesativar">
+            <button type="submit">Desativar</button>
+        </form>
+
+        <form action="/reativar_funcionario" method="POST" style="display:inline;">
+    <input type="hidden" name="cpf" id="cpfReativar">
+    <button type="submit" style="background:#2d71ca; color:white;">
+        Reativar
+    </button>
+</form>
+
+        <form action="/editar_funcionario" method="POST" style="display:inline;">
+            <input type="hidden" name="cpf" id="cpfEditar">
+            <input type="text" name="nome" placeholder="Novo nome" required>
+            <button type="submit">Salvar</button>
+        </form>
+
+    </div>
+
+   <table>
+
+    <tr>
+        <th>Funcionário</th>
+        <th>CPF</th>
+        <th>Tipo</th>
+        <th>Horário</th>
+        <th>Cliente</th>
+        <th>Local</th>
+        <th>Descanso/Almoço</th>
+        <th>EPI</th>
+        <th>Pagamento</th>
+        <th>Status</th>
+    </tr>
+
+    {% for registro in registros %}
+
+    <tr onclick="selecionarFuncionario('{{ registro[2] }}', '{{ registro[1] }}')" style="cursor:pointer;">
+
+        <!-- NOME -->
+        <td>
+
+            {% if registro[11] == 0 %}
+
+                <span style="color:red; font-weight:bold;">
+                    {{ registro[1] }} (DESATIVADO)
+                </span>
+
+            {% else %}
+
+                {{ registro[1] }}
+
+            {% endif %}
+
+        </td>
+
+      <!-- CPF -->
+<td>{{ registro[2] }}</td>
+
+<!-- TIPO -->
+<td>{{ registro[3] }}</td>
+
+<!-- HORÁRIO -->
+<td>{{ registro[4] }}</td>
+
+<!-- CLIENTE -->
+<td>{{ registro[5] }}</td>
+
+<!-- LOCAL -->
+<td>{{ registro[6] }}</td>
+
+<!-- DESCANSO -->
+<td>{{ registro[7] }}</td>
+
+<!-- EPI -->
+<td>{{ registro[8] }}</td>
+
+<!-- PAGAMENTO -->
+<td>
+    R$ {{ registro[9] }}
+</td>
+
+        <!-- STATUS -->
+        <td>
+
+            {% if registro[10] == 1 %}
+
+                <span style="color:green; font-weight:bold;">
+                    PAGO
+                </span>
+
+            {% else %}
+
+                <span style="color:red; font-weight:bold;">
+                    PENDENTE
+                </span>
+
+                <form action="/pagar_funcionario" method="POST">
+
+                    <input
+                        type="hidden"
+                        name="id"
+                        value="{{ registro[0] }}"
+                    >
+
+                    <button type="submit">
+                        Marcar como pago
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</div>
+
+<script>
+function selecionarFuncionario(cpf, nome) {
+
+    document.getElementById("painel-acoes").style.display = "block";
+
+    document.getElementById("func-selecionado").innerText =
+        nome + " (" + cpf + ")";
+
+    document.getElementById("cpfDesativar").value = cpf;
+    document.getElementById("cpfEditar").value = cpf;
+    document.getElementById("cpfReativar").value = cpf;
+}
+</script>
+
+</body>
+</html>

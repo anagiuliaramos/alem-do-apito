@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrega de EPI</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Entrega de EPI</h1>
+
+<form action="/salvar_epi" method="POST">
+
+<input type="text" name="nome"
+placeholder="Nome do funcionário" required>
+
+<input type="text" name="cpf"
+placeholder="CPF" required>
+
+<br>
+<br>
+<div class="epi-item">
+    <label>Blusa:</label>
+
+    <input
+        type="text"
+        name="blusa_tam"
+        placeholder="Tamanho"
+    >
+
+    <input
+        type="number"
+        name="blusa_qtd"
+        placeholder="Qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Calça:</label>
+
+    <input
+        type="text"
+        name="calca_tam"
+        placeholder="Tamanho"
+    >
+
+    <input
+        type="number"
+        name="calca_qtd"
+        placeholder="Qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Bota:</label>
+
+    <input
+        type="text"
+        name="bota_tam"
+        placeholder="Tamanho"
+    >
+
+    <input
+        type="number"
+        name="bota_qtd"
+        placeholder="Qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Casaco:</label>
+
+    <input
+        type="text"
+        name="casaco_tam"
+        placeholder="Tamanho"
+    >
+
+    <input
+        type="number"
+        name="casaco_qtd"
+        placeholder="Qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Apito:</label>
+
+    <input
+        type="number"
+        name="apito_qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Capa de chuva:</label>
+
+    <input
+        type="number"
+        name="capa_chuva_qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Bonés:</label>
+
+    <input
+        type="number"
+        name="bone_qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Coletes Reflexivos:</label>
+
+    <input
+        type="number"
+        name="colete_reflexivos_qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Lanternas:</label>
+
+    <input
+        type="number"
+        name="lanterna_qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<div class="epi-item">
+    <label>Protetores Auriculares:</label>
+
+    <input
+        type="number"
+        name="protetor_auricular_qtd"
+        min="0"
+        value="0"
+    >
+</div>
+
+<h3>Assinatura do Funcionário</h3>
+
+<canvas
+    id="assinatura"
+    width="500"
+    height="200"
+    style="
+        border:1px solid #ccc;
+        border-radius:8px;
+        background:white;
+    ">
+</canvas>
+
+<br><br>
+
+<button
+    type="button"
+    onclick="limparAssinatura()">
+    Limpar Assinatura
+</button>
+
+<input
+    type="hidden"
+    name="assinatura"
+    id="assinaturaInput">
+
+<button type="submit">
+Salvar Termo
+</button>
+
+</form>
+
+</div>
+<script>
+
+const canvas =
+document.getElementById("assinatura");
+
+const ctx =
+canvas.getContext("2d");
+
+let desenhando = false;
+
+canvas.addEventListener("mousedown", () => {
+    desenhando = true;
+});
+
+canvas.addEventListener("mouseup", () => {
+    desenhando = false;
+    salvarAssinatura();
+});
+
+canvas.addEventListener("mousemove", desenhar);
+
+function desenhar(event){
+
+    if(!desenhando) return;
+
+    const rect =
+    canvas.getBoundingClientRect();
+
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+
+    ctx.lineTo(
+        event.clientX - rect.left,
+        event.clientY - rect.top
+    );
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        event.clientX - rect.left,
+        event.clientY - rect.top
+    );
+}
+
+function limparAssinatura(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    document.getElementById(
+        "assinaturaInput"
+    ).value = "";
+}
+
+function salvarAssinatura(){
+
+    document.getElementById(
+        "assinaturaInput"
+    ).value = canvas.toDataURL();
+}
+
+</script>
+<script>
+
+canvas.addEventListener("touchstart", function(e){
+
+    desenhando = true;
+
+});
+
+canvas.addEventListener("touchend", function(e){
+
+    desenhando = false;
+
+    salvarAssinatura();
+
+});
+
+canvas.addEventListener("touchmove", function(e){
+
+    if(!desenhando) return;
+
+    e.preventDefault();
+
+    const rect =
+    canvas.getBoundingClientRect();
+
+    const touch =
+    e.touches[0];
+
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+
+    ctx.lineTo(
+        touch.clientX - rect.left,
+        touch.clientY - rect.top
+    );
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        touch.clientX - rect.left,
+        touch.clientY - rect.top
+    );
+
+});
+
+</script>
+</body>
+</html>

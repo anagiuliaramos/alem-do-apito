@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Além do Apito - Sistema de Ponto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <img src="{{ url_for('static', filename='logo.jpg') }}" width="120">
+    <h1>Sistema de Ponto</h1>
+<p id="relogio"></p>
+
+<script>
+setInterval(() => {
+    document.getElementById("relogio").innerHTML =
+        new Date().toLocaleString();
+}, 1000);
+</script>
+    <form action="/registrar" method="POST">
+
+        <input type="text" name="cpf" id="cpf" placeholder="CPF" maxlength="14" required>
+        <input type="text" name="local" placeholder="Local de trabalho" required>
+        <input type="text" name="cliente" placeholder="Cliente" required>
+
+        <select name="tipo" required>
+            <option value="">Tipo de registro</option>
+            <option value="Entrada">Entrada</option>
+            <option value="Saída">Saída</option>
+        </select>
+
+        <label class="radio-title">Teve almoço/descanso?</label>
+
+<div class="radio-group">
+    <label>
+        <input type="radio" name="descanso" value="Sim" required>
+        Sim
+    </label>
+
+    <label>
+        <input type="radio" name="descanso" value="Não">
+        Não
+    </label>
+</div>
+
+
+        <button>Registrar</button>
+
+    </form>
+
+    <br>
+
+
+    <a href="/login">Painel Administrativo</a>
+
+</div>
+<script>
+document.getElementById('cpf').addEventListener('input', function (e) {
+    let value = e.target.value;
+
+    value = value.replace(/\D/g, "");
+
+    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d)/, "$1.$2");
+    value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+    e.target.value = value;
+});
+</script>
+</body>
+</html>
